@@ -26,6 +26,7 @@
     - Restart nginx
 
 - name: Ensure auth_basic files created
+  no_log: true
   template:
     src: 'auth_basic.j2'
     dest: '{{ nginx_conf_dir }}/auth_basic/{{ item.key }}'
